@@ -1,0 +1,184 @@
+:root {
+  --bg-primary: #070b16;
+  --glass-bg: rgba(11, 15, 26, 0.72);
+  --glass-card: rgba(16, 23, 40, 0.76);
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent-ruby: #f43f5e;
+  --accent-cyan: #06b6d4;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --glass-blur: 22px;
+  --pointer-angle: 135deg;
+}
+
+[data-theme="daylight"] {
+  --bg-primary: #f8fafc;
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --glass-card: rgba(241, 245, 249, 0.88);
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --accent-ruby: #e11d48;
+  --accent-cyan: #0284c7;
+  --accent-emerald: #059669;
+  --border-subtle: rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="darkroom640"] {
+  --bg-primary: #1a0404;
+  --glass-bg: rgba(36, 7, 7, 0.86);
+  --glass-card: rgba(48, 9, 9, 0.88);
+  --text-primary: #ffedd5;
+  --text-muted: #fdba74;
+  --accent-ruby: #ff4500;
+  --accent-cyan: #fb923c;
+  --accent-emerald: #f97316;
+  --border-subtle: rgba(251, 146, 60, 0.25);
+}
+
+[data-theme="ecoglass"] {
+  --bg-primary: #0c1322;
+  --glass-bg: #111a2e;
+  --glass-card: #16223b;
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --glass-blur: 0px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hemato-glass-deck {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.22), 0 20px 50px rgba(0, 0, 0, 0.45);
+  border-radius: 20px;
+  position: relative;
+}
+
+.hemato-refractive-card {
+  background: var(--glass-card);
+  backdrop-filter: blur(calc(var(--glass-blur) * 0.8)) saturate(170%);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.8)) saturate(170%);
+  border: 1px solid transparent;
+  background-clip: padding-box, border-box;
+  background-image: linear-gradient(var(--glass-card), var(--glass-card)),
+    conic-gradient(from var(--pointer-angle), rgba(244, 63, 94, 0.45), rgba(6, 182, 212, 0.45), rgba(16, 185, 129, 0.45), rgba(244, 63, 94, 0.45));
+  background-origin: border-box;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 10px 30px rgba(0, 0, 0, 0.28);
+  border-radius: 16px;
+  padding: 1.15rem;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.hemato-refractive-card:hover {
+  transform: scale(1.01);
+}
+
+.depth-pushed {
+  transform: scale(0.94);
+  border-radius: 28px;
+  filter: brightness(0.66);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease, border-radius 0.35s ease;
+}
+
+.hemato-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  transition: all 0.18s ease;
+}
+
+.hemato-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.hemato-btn:active {
+  transform: scale(0.96);
+}
+
+.hemato-btn-primary {
+  background: linear-gradient(135deg, var(--accent-ruby), #be123c);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.hemato-btn-cyan {
+  background: linear-gradient(135deg, var(--accent-cyan), #0369a1);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.hemato-input, .hemato-select {
+  width: 100%;
+  padding: 0.48rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  outline: none;
+}
+
+[data-theme="daylight"] .hemato-input,
+[data-theme="daylight"] .hemato-select {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.hemato-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1rem;
+}
+
+.hemato-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+}
+
+.metric-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "appId": "com.hematospectra.clinical",
+  "appName": "HEMATO-SPECTRA",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "minWebViewVersion": 80,
+    "allowMixedContent": false,
+    "captureInput": true
+  },
+  "plugins": {
+    "HematoConjunctivaCamera": {
+      "awbLockDefault": true,
+      "aeLockDefault": true,
+      "torchCalibratedD65": true
+    },
+    "HematoVascularDopplerImu": {
+      "audioSampleRateHz": 48000,
+      "imuSampleRateHz": 200
+    }
+  }
+}
